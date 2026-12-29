@@ -19,6 +19,21 @@ body {
   font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
   overflow: hidden;
 }
+
+.rights-footer {
+  position: fixed;
+  z-index: 55;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 40px);
+  color: rgba(248, 243, 235, 0.62);
+  font-size: 0.66rem;
+  letter-spacing: 0.02em;
+  text-align: center;
+  pointer-events: none;
+}
 button, input { font-family: inherit; }
 button { cursor: pointer; }
 

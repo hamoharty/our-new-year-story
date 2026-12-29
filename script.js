@@ -132,21 +132,8 @@ function stopMusic() {
 
 soundButton.addEventListener("click", () => musicPlaying ? stopMusic() : startMusic());
 
-const shareButton = document.getElementById("share-button");
+const privateButton = document.getElementById("keep-private-button");
 const toast = document.getElementById("toast");
-
-async function shareStory() {
-  const data = { title: "2027 — من القلب إليكِ", text: "حكاية خاصة تنتظر قلبًا واحدًا", url: location.href };
-  try {
-    if (navigator.share) await navigator.share(data);
-    else if (navigator.clipboard) {
-      await navigator.clipboard.writeText(location.href);
-      showToast("تم نسخ رابط الحكاية");
-    } else showToast("انسخي الرابط من شريط العنوان");
-  } catch (error) {
-    if (error.name !== "AbortError") showToast("تعذر مشاركة الرابط");
-  }
-}
 
 function showToast(message) {
   toast.textContent = message;
@@ -154,7 +141,7 @@ function showToast(message) {
   setTimeout(() => toast.classList.remove("show"), 2400);
 }
 
-shareButton.addEventListener("click", shareStory);
+privateButton.addEventListener("click", () => showToast("دي حكاية خاصة — مش هتتشارك"));
 
 const starsCanvas = document.getElementById("stars");
 const starsContext = starsCanvas.getContext("2d");
