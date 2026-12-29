@@ -1,11 +1,14 @@
-# Love Story Landing Page
+# 2027 — من القلب إليكِ
 
-A romantic Arabic New Year countdown and story page.
+تجربة عربية متعددة الشاشات لمناسبة رأس السنة 2027، تتضمن:
 
-## Add the video
+- رمز دخول خاص
+- عداد تنازلي بتوقيت القاهرة
+- رسائل حب متعددة قابلة للتنقل
+- رفع فيديو للحكاية من الجهاز
+- موسيقى هادئة مولدة داخل المتصفح
+- مؤثرات نجوم وألعاب نارية
+- مشاركة التجربة
+- دعم كامل لشاشات الهاتف والكمبيوتر
 
-Place the MP4 video at:
-
-`assets/our-story.mp4`
-
-The page will automatically use it. The video is not uploaded or named in the public interface.
+رمز الدخول الافتراضي: `2027`
