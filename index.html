@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090611" />
+  <meta name="description" content="رحلة 2027: قصة حب، ذكريات، وعداد حتى رأس السنة" />
+  <title>رحلة 2027</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%99%A1%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <canvas id="celebration" aria-hidden="true"></canvas>
+
+  <button class="sound-toggle" id="sound-toggle" type="button" aria-label="تشغيل الموسيقى">
+    <span id="sound-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <section class="screen active" id="lock-screen" data-screen="lock">
+    <div class="orb orb-one"></div>
+    <div class="orb orb-two"></div>
+    <div class="lock-content reveal">
+      <p class="overline">لحظة مكتوبة لك وحدك</p>
+      <h1>دخول المساحة<br /><span>الآمنة</span></h1>
+      <form id="lock-form">
+        <label for="lock-code">أدخلي رمز العام الجديد</label>
+        <div class="code-row">
+          <input id="lock-code" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="رمز الدخول" />
+          <button type="submit" aria-label="دخول">↗</button>
+        </div>
+        <p class="form-error" id="lock-error" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="screen" id="welcome-screen" data-screen="welcome">
+    <div class="welcome-copy reveal">
+      <p class="overline">بقلب ينبض بالقدر الذي تعرفينه</p>
+      <h1>قبل أن يبدأ عامنا…<br /><span>نقف لحظة هنا</span></h1>
+      <p class="intro">السنة التي تأتي ليست وحدها موعدًا جديدًا؛ هي باب نريد أن ندخله يدًا بيد.</p>
+      <button class="gold-button" id="start-button" type="button">ابدئي التجربة <b>↗</b></button>
+    </div>
+  </section>
+
+  <section class="screen" id="countdown-screen" data-screen="countdown">
+    <div class="countdown-wrap reveal">
+      <p class="overline">بتوقيت القاهرة · مصر</p>
+      <h2>نستقبل القادم</h2>
+      <div class="countdown" aria-label="العد التنازلي لسنة 2027">
+        <div><strong id="days">000</strong><span>يوم</span></div>
+        <i></i>
+        <div><strong id="hours">00</strong><span>ساعة</span></div>
+        <i></i>
+        <div><strong id="minutes">00</strong><span>دقيقة</span></div>
+        <i></i>
+        <div><strong id="seconds">00</strong><span>ثانية</span></div>
+      </div>
+      <button class="text-button" id="continue-button" type="button">استكشاف الرحلة <span>←</span></button>
+    </div>
+  </section>
+
+  <section class="screen" id="memories-screen" data-screen="memories">
+    <div class="memory-layout">
+      <div class="memory-copy reveal">
+        <p class="overline">الفصل الأول</p>
+        <h2>منذ عرفتك، اتسعت المسافات</h2>
+        <p>لم يكن التعارف لحظة عادية؛ كان إشعارًا خفيفًا بأن قلبًا ما كان ينتظر قلبًا آخر ليأمن.</p>
+        <button class="text-button next-screen" data-next="gratitude" type="button">القادم <span>←</span></button>
+      </div>
+      <div class="heart-orbit reveal" aria-label="قلوب النجوم">
+        <div class="orbit-ring ring-one"></div>
+        <div class="orbit-ring ring-two"></div>
+        <div class="heart-core">♡</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="gratitude-screen" data-screen="gratitude">
+    <div class="glass-letter reveal">
+      <p class="overline">رسالة من القلب</p>
+      <h2 id="personal-title">إلى أجمل وجود عرفته</h2>
+      <p class="name-line">
+        <label for="person-name">اكتبي اسمك هنا لتخصصي الرسالة:</label>
+        <input id="person-name" type="text" maxlength="30" placeholder="اسمك" />
+      </p>
+      <blockquote>
+        شكراً لأنك وجود هادئ وسط ضجيج الدنيا، ولأن حضورهما معًا تعلّم القلب معنى الأمان.
+        مهما مرّت الأيام، سأختارك بنية صادقة، وأراك أجمل في كل مرحلة نتعلمها معًا.
+      </blockquote>
+      <button class="text-button next-screen" data-next="video" type="button">ذكرياتنا <span>←</span></button>
+    </div>
+  </section>
+
+  <section class="screen" id="video-screen" data-screen="video">
+    <div class="video-layout reveal">
+      <div class="video-heading">
+        <p class="overline">الفيديو الذي يحكينا</p>
+        <h2>لحظة تشبهنا</h2>
+      </div>
+      <div class="video-shell">
+        <video id="story-video" controls playsinline preload="metadata" poster="poster.svg"></video>
+        <label class="video-upload" for="video-file">اختاري أو اسحبي فيديو الحكاية <input id="video-file" type="file" accept="video/*" /></label>
+      </div>
+      <button class="text-button next-screen" data-next="ending" type="button">الرسالة الأخيرة <span>←</span></button>
+    </div>
+  </section>
+
+  <section class="screen" id="ending-screen" data-screen="ending">
+    <div class="ending-content reveal">
+      <p class="overline">في الوداع الذي ليس ختامًا</p>
+      <h2>كل عام ونحن أقرب،<br /><span>وأصدق، وأحنّ للحياة</span></h2>
+      <p>2027 بداية جديدة؛ وأماني أنك تكونين فيها أول هدوء وأخير ابتسامة.</p>
+      <div class="ending-actions">
+        <button class="gold-button" id="share-button" type="button">شاركي التجربة <b>↗</b></button>
+        <button class="text-button" id="restart-button" type="button">ابدئي من جديد <span>↺</span></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="share-toast" id="share-toast" role="status" aria-live="polite">تم نسخ الرابط</div>
+  <script src="script.js"></script>
+</body>
+</html>
